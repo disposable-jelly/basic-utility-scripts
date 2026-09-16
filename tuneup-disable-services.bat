@@ -1,7 +1,7 @@
 @ECHO OFF
 
 :: Script to disable the services of tuneup tools and some Windows services
-:: v1.4  //  12/12/25
+:: v1.5  //  09/16/26 
 
 :: double colons are comments, single colons are section names
 
@@ -102,9 +102,6 @@ choice /c YN /m "Would you like to open msconfig?"
 
 if %errorLevel% == 1 (
 	msconfig
-) else (
-	ECHO.
-	goto :choiceSERVICES
 )
 ECHO.
 
@@ -113,8 +110,14 @@ choice /c YN /m "Would you like to open services?"
 
 if %errorLevel% == 1 (
 	services.msc
-) else (
-	goto :end
+)
+ECHO.
+
+:choiceSYSRESTORE
+choice /c YN /m "Would you like to open the Recovery (system restore) control panel applet?"
+
+if %errorLevel% == 1 (
+	control /name Microsoft.Recovery
 )
 
 :end
