@@ -35,3 +35,13 @@ A basic batch script to stop the print spooler service, clear the spooler folder
 ## start-adobe-clean-admin.bat
 
 A batch file to invoke the previous powsershell script. This is useful for running the script without needing to go through the permission popups when running a powershell script directly. It only runs the customer information configuration PS script. Needs to be run as administrator.
+
+
+## get-macs.ps1
+
+A powershell script to gather the Windows computer's NICs and their MAC addresses, used for asset management. Creates macs.txt in the same directory it is run from, which has the list of NICs and MAC addresses formatted as a table and compressed to a single line (because the asset management system for the company I work for only has the one text field for this information). Does not need to be run as administrator.
+
+
+## get-macs.bat
+
+A batch file to invoke the previous powsershell script. This is useful for running the script without needing to go through the permission popups when running a powershell script directly. Does not need to be run as administrator.
