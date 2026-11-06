@@ -7,13 +7,8 @@ echo $macs
 echo " "
 echo "Active Interfaces:"
 Get-NetAdapter -physical | Format-Table InterfaceDescription, Status
-echo "See macs.txt for this list compressed into one line."
+echo "Above list compressed into one line:"
 echo " "
-echo "List of interfaces and their MAC addresses:" > macs.txt
-echo " " >> macs.txt
-$macs >> macs.txt
-echo " " >> macs.txt
-echo "Above list compressed into one line:" >> macs.txt
-echo " " >> macs.txt
-$macs2 >> macs.txt
+echo $macs2
+echo " "
 cmd /k
