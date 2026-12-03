@@ -1,4 +1,5 @@
 @ECHO OFF
+setlocal enabledelayedexpansion
 
 net session >nul 2>&1
 if %errorLevel% == 0 (
@@ -12,6 +13,7 @@ if %errorLevel% == 0 (
 :clearPrintQueue
 
 sc stop Spooler >nul 2>&1
+for /f %%p in ('dir "C:\Windows\System32\spool\PRINTERS" /b /a-d ^| find /c /v ""') do set spoolCount=%%p
 echo Spooler stopped.
 echo.
 timeout 1 >nul
@@ -21,7 +23,7 @@ echo.
 timeout 1 >nul
 
 sc start Spooler >nul 2>&1
-echo Spooler re-started.
+echo Spooler re-started. Cleared (or attempted to) !spoolCount! items.
 echo.
 
 :endFail
