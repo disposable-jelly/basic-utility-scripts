@@ -13,15 +13,23 @@ if %errorLevel% == 0 (
 :clearPrintQueue
 
 sc stop Spooler >nul 2>&1
-for /f %%p in ('dir "C:\Windows\System32\spool\PRINTERS" /b /a-d ^| find /c /v ""') do set spoolCount=%%p
+for /f %%p in ('dir "C:\Windows\System32\spool\PRINTERS" /b /a-d 2^> nul ^| find /c /v ""') do set spoolCount=%%p
 echo Spooler stopped.
 echo.
 timeout 1 >nul
 
-del /S /Q "C:\Windows\System32\spool\PRINTERS\*"
-echo.
-timeout 1 >nul
+if !spoolCount! == 0 (
+	echo Spool folder empty, skipping.
+	echo.
+	timeout 1 >nul
+	goto :restartSpool
+) else (
+	del /S /Q "C:\Windows\System32\spool\PRINTERS\*"
+	echo.
+	timeout 1 >nul
+)
 
+:restartSpool
 sc start Spooler >nul 2>&1
 echo Spooler re-started. Cleared (or attempted to) !spoolCount! items.
 echo.
